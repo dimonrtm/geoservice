@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">WO-001. Исправление изгиба L-003</title>
+  <desc id="desc">Учебный эскиз, редакция 1. На исходной карте средняя вершина находится в точке 65.525, 44.8205. Цель расположена севернее в точке 65.525, 44.8215. Линия проходит от J-003 к J-004. Подключения к D-002 и D-003 сохраняются.</desc>
+  <style>
+    text { font-family: "Segoe UI", sans-serif; fill: #172e40; }
+    .meta { font-size: 16px; }
+    .name { font-size: 18px; font-weight: bold; }
+    .coord { font-family: Consolas, monospace; font-size: 16px; }
+  </style>
+  <rect width="880" height="500" rx="12" fill="#fff"/>
+  <text class="meta" x="36" y="38">Учебный эскиз · WO-001 · редакция 1</text>
+  <text x="36" y="78" font-size="30" font-weight="bold">Исправление изгиба L-003</text>
+  <text class="meta" x="36" y="109">Участок между J-003 и J-004. На исходной карте середина линии смещена к югу.</text>
+  <rect x="34" y="136" width="812" height="249" rx="6" fill="#f2f7f9" stroke="#d3e2e8"/>
+  <g aria-label="Ориентация на север" fill="none" stroke="#516b78" stroke-width="2">
+    <path d="M 72 210 V 170 m -5 7 l 5 -9 5 9"/>
+  </g>
+  <text class="meta" x="66" y="159">С</text>
+  <path d="M 120 307 L 440 278 L 760 307" fill="none" stroke="#244b64" stroke-width="4"/>
+  <path d="M 120 307 L 440 220 L 760 307" fill="none" stroke="#007766" stroke-width="3" stroke-dasharray="9 6"/>
+  <circle cx="440" cy="278" r="6" fill="#244b64" stroke="#fff" stroke-width="2"/>
+  <path d="M 440 211 l 9 9 -9 9 -9 -9 Z" fill="#007766" stroke="#fff" stroke-width="2"/>
+  <circle cx="120" cy="307" r="7" fill="#fff" stroke="#244b64" stroke-width="3"/>
+  <circle cx="760" cy="307" r="7" fill="#fff" stroke="#244b64" stroke-width="3"/>
+  <text class="name" x="440" y="171" text-anchor="middle">Целевая вершина</text>
+  <text class="coord" x="440" y="195" text-anchor="middle">65.525, 44.8215</text>
+  <text class="name" x="440" y="316" text-anchor="middle">Исходная вершина</text>
+  <text class="coord" x="440" y="340" text-anchor="middle">65.525, 44.8205</text>
+  <text class="name" x="120" y="339" text-anchor="middle">J-003</text>
+  <text class="coord" x="120" y="364" text-anchor="middle">65.520, 44.820</text>
+  <text class="name" x="760" y="339" text-anchor="middle">J-004</text>
+  <text class="coord" x="760" y="364" text-anchor="middle">65.530, 44.820</text>
+  <path d="M 36 413 H 82" stroke="#244b64" stroke-width="4"/>
+  <text class="meta" x="94" y="419">Исходная карта</text>
+  <path d="M 266 413 H 312" stroke="#007766" stroke-width="3" stroke-dasharray="9 6"/>
+  <text class="meta" x="324" y="419">Трасса по эскизу</text>
+  <text class="meta" x="36" y="450">Подключения L-003 · D-002 (выключатель SW-01) и D-003 (предохранитель FU-01).</text>
+  <text class="meta" x="36" y="478">EPSG:4326 · долгота, широта в градусах · синтетический участок · схема без масштаба</text>
+</svg>

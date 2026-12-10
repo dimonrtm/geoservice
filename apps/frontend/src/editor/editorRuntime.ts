@@ -90,7 +90,7 @@ export function installEditorRuntime(pinia: Pinia): EditorRuntime {
         preserveOpenedWorkspace: preserve,
       };
       workOrders.reset(options);
-      workflow.resetEditor(options);
+      workflow.resetEditor(options, preserve ? current.sessionId : null);
     },
   });
   const detach = workflow.attachRecoveryHost();

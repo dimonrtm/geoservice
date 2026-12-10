@@ -2,6 +2,8 @@
 import { getEditorRuntime } from "@/editor/editorRuntimeBinding";
 const { workflow, sessionAccess } = getEditorRuntime();
 import WorkOrderDataIssues from "./WorkOrderDataIssues.vue";
+import WorkOrderPreview from "./WorkOrderPreview.vue";
+import { officialFeederId } from "@/config/app";
 import { RefreshCw } from "@lucide/vue";
 import { nextTick, onMounted, ref, watch } from "vue";
 
@@ -292,6 +294,15 @@ async function openSelectedWorkspace(): Promise<void> {
         "
         @workspace-fitted="lastFittedWorkspaceKey = $event"
         @ready-change="onWorkspaceMapReadyChange"
+      />
+      <WorkOrderPreview
+        v-else-if="
+          officialFeederId &&
+          workOrders.selectedWorkOrder?.status === 'assigned' &&
+          workOrders.selectedWorkOrder.id
+        "
+        :key="sessionAccess.sessionEpoch"
+        :work-order-id="workOrders.selectedWorkOrder.id"
       />
       <MapView v-else class="workspaceMap" mode="empty" />
     </section>

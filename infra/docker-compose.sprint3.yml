@@ -1,0 +1,22 @@
+services:
+  postgis:
+    container_name: !reset null
+    ports: !reset []
+
+  utility_service:
+    container_name: !reset null
+    ports: !override
+      - "127.0.0.1:${S3_API_PORT:-18181}:8000"
+    environment:
+      SEED_OFFICE_PREVIEW: "true"
+      CORS_ORIGINS: "http://127.0.0.1:${S3_FRONTEND_PORT:-15174}"
+      AUTH_SESSION_COOKIE_NAME: "${COMPOSE_PROJECT_NAME}_session"
+    volumes:
+      - ../docs/sprint_3/wo-001-l-003-sketch.svg:/run/sprint3/wo-001-l-003-sketch.svg:ro
+
+  frontend-dev:
+    ports: !override
+      - "127.0.0.1:${S3_FRONTEND_PORT:-15174}:5173"
+    environment:
+      VITE_API_BASE_URL: "http://127.0.0.1:${S3_API_PORT:-18181}"
+      VITE_OFFICIAL_FEEDER_ID: "6c13a4d8-8d67-4fb3-a1f9-4ea5ab7f0101"

@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any, Mapping
 from uuid import UUID
 
 from sqlalchemy import Integer, String, select, text
@@ -20,7 +21,11 @@ from utility_service.infrastructure.postgresql.repository_rows.edit_version_read
 )
 
 
-EDIT_VERSION_MAP_SQL_PATH = Path(__file__).resolve().parents[1] / "sql" / "edit_version_map.sql"
+SQL_DIRECTORY = Path(__file__).resolve().parents[1] / "sql"
+ASSIGNED_WORK_ORDER_WITH_SKETCH_SQL = text(
+    (SQL_DIRECTORY / "assigned_work_order_with_sketch.sql").read_text(encoding="utf-8")
+)
+EDIT_VERSION_MAP_SQL_PATH = SQL_DIRECTORY / "edit_version_map.sql"
 
 EDIT_VERSION_MAP_SQL = text(EDIT_VERSION_MAP_SQL_PATH.read_text(encoding="utf-8")).columns(
     work_order_id=PGUUID(as_uuid=True),
@@ -45,7 +50,7 @@ EDIT_VERSION_MAP_SQL = text(EDIT_VERSION_MAP_SQL_PATH.read_text(encoding="utf-8"
 
 
 VERSION_COMPARISON_SQL = text(
-    (EDIT_VERSION_MAP_SQL_PATH.parent / "version_comparison.sql").read_text(encoding="utf-8")
+    (SQL_DIRECTORY / "version_comparison.sql").read_text(encoding="utf-8")
 ).columns(features=JSONB())
 
 
@@ -77,6 +82,24 @@ class WorkOrderRepository:
             .order_by(WorkOrder.updated_at.desc(), WorkOrder.code.asc())
         )
         return list(result.scalars().all())
+
+    async def find_assigned_work_order_with_sketch(
+        self,
+        assignee_user_id: UUID,
+        work_order_id: UUID,
+        sketch_id: UUID | None = None,
+        sketch_revision: int | None = None,
+    ) -> Mapping[str, Any] | None:
+        assigned_work_order_rows = await self.session.execute(
+            ASSIGNED_WORK_ORDER_WITH_SKETCH_SQL,
+            {
+                "assignee_user_id": assignee_user_id,
+                "work_order_id": work_order_id,
+                "sketch_id": sketch_id,
+                "sketch_revision": sketch_revision,
+            },
+        )
+        return assigned_work_order_rows.mappings().one_or_none()
 
     async def save(self, work_order: WorkOrder) -> None:
         self.session.add(work_order)

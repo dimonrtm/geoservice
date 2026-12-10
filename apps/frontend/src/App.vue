@@ -13,11 +13,14 @@ import UiButton from "@/components/ui/UiButton.vue";
 import UiIconButton from "@/components/ui/UiIconButton.vue";
 import type { ErrorActionId } from "@/contracts/api-error";
 import { getRoleLabel, isEditorRole } from "@/domain/authRole";
-import { appName } from "@/config/app";
+import { appName, officialFeederId } from "@/config/app";
+import OfficialNetworkView from "@/components/official_network/OfficialNetworkView.vue";
+import { useEditorNavigationStore } from "@/stores/editor_navigation/editorNavigation";
 import { useAuthStore } from "@/stores/auth";
 import "./assets/main.css";
 
 const auth = useAuthStore();
+const editorNavigation = useEditorNavigationStore();
 
 const userLabel = computed(() => {
   if (!auth.user) {
@@ -94,6 +97,20 @@ async function handleSessionLogout(): Promise<void> {
           <div class="identityValue">{{ userLabel }}</div>
         </div>
         <div class="logoutControls">
+          <button
+            v-if="officialFeederId && !editorNavigation.isOfficialNetworkVisible"
+            class="networkLink"
+            @click="workflow.requestNavigation({ kind: 'official-network' })"
+          >
+            Официальная сеть
+          </button>
+          <button
+            v-else-if="officialFeederId"
+            class="networkLink"
+            @click="editorNavigation.returnToRoleHome()"
+          >
+            {{ showEditorWorkspace ? "Мои наряды" : "Проверка изменений" }}
+          </button>
           <div class="logoutDesktop">
             <UiButton
               :icon="LogOut"
@@ -123,7 +140,12 @@ async function handleSessionLogout(): Promise<void> {
           v-if="auth.logoutError"
           :presentation="auth.logoutError"
         />
-        <EditorWorkOrdersView v-if="showEditorWorkspace" class="mapSlot" />
+        <OfficialNetworkView
+          v-if="officialFeederId && editorNavigation.isOfficialNetworkVisible"
+          :key="auth.sessionEpoch"
+          :feeder-id="officialFeederId"
+        />
+        <EditorWorkOrdersView v-else-if="showEditorWorkspace" class="mapSlot" />
         <ReviewerHome v-else />
       </div>
     </div>
@@ -240,6 +262,14 @@ async function handleSessionLogout(): Promise<void> {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
+}
+.networkLink {
+  padding: 8px 12px;
+  border: 1px solid #91a3ae;
+  border-radius: 6px;
+  background: white;
+  color: #193b4a;
+  cursor: pointer;
 }
 
 .logoutDesktop {

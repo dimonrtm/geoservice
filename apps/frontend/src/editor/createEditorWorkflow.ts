@@ -27,11 +27,14 @@ export function createEditorWorkflow(ports: EditorWorkflowPorts) {
     ports.editVersionCommands.resetForeground(!!options.force);
     ports.editor.reset();
   }
-  function resetEditor(options: ResetWorkOrdersOptions = {}): void {
+  function resetEditor(
+    options: ResetWorkOrdersOptions = {},
+    restoredSessionId: string | null = null,
+  ): void {
     ports.editorSession.resetSessionState(options);
     ports.editVersionCommands.resetActorState();
     ports.editVersionDraft.resetDraftState();
-    ports.editorNavigation.resetNavigationState();
+    ports.editorNavigation.resetNavigationState(restoredSessionId);
     ports.editor.reset();
   }
   return {

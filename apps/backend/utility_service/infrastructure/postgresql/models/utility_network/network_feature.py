@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import enum
 import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
@@ -22,17 +21,12 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from utility_service.domain_services.utility_network.feature_type import FeatureType
 from utility_service.infrastructure.postgresql.models.base import Base
 
 if TYPE_CHECKING:
     from .feeder import Feeder
     from .network_association import NetworkAssociation
-
-
-class FeatureType(str, enum.Enum):
-    JUNCTION = "junction"
-    LINE = "line"
-    DEVICE = "device"
 
 
 class NetworkFeature(Base):

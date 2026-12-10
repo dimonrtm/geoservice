@@ -7,6 +7,14 @@ engine = create_async_engine(
 )
 
 SessionFactory = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
+ConsistentReadSessionFactory = async_sessionmaker(
+    bind=engine.execution_options(isolation_level="REPEATABLE READ"), expire_on_commit=False
+)
+
+
+async def get_consistent_read_session() -> AsyncGenerator[AsyncSession, None]:
+    async with ConsistentReadSessionFactory.begin() as session:
+        yield session
 
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:

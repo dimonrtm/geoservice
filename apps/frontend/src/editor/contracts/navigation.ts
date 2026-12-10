@@ -16,7 +16,8 @@ export type NavigationPort = Readonly<EditorNavigationState> & {
   bindNavigationSave(id: string, attempt: SaveAttempt): boolean;
   abortNavigation(id: string): void;
   takeCompletedNavigation(attempt: SaveAttempt): NavigationTarget | null;
-  resetNavigationState(): void;
+  resetNavigationState(restoredSessionId?: string | null): void;
+  showOfficialNetwork(sessionId: string | null): void;
   requestNavigation(target: NavigationTarget): string | null;
   cancelNavigation(id: string): void;
   prepareLogout(): Promise<boolean>;

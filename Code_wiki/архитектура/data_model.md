@@ -3,8 +3,8 @@ title: Data Model And Spatial Storage
 type: note
 status: active
 created: 2026-05-30
-updated: 2026-11-04
-source: repository-change:2026-10-16
+updated: 2026-12-09
+source: repository-change:2026-12-09
 tags: [database, postgis, sqlalchemy, geojson]
 ---
 
@@ -17,20 +17,26 @@ tags: [database, postgis, sqlalchemy, geojson]
 - `user.users`: `id`, `email`, `password_hash`, `role`, `is_active`, `created_at`.
 - `layers`: `id`, `name`, `title`, `geometry_type`, `srid`, `storage_table`.
 - Feature tables: `feature_points`, `feature_lines`, `feature_polygons`, `feature_multipoints`, `feature_multilines`, `feature_multipolygons`.
-- Utility schema `utility_network`: `feeders`, `network_features`,
-  `network_associations`, `network_states`, per-WorkOrder `default_states`,
-  `default_state_features`, `default_state_associations`.
-- Work-order schema `work_order`: `aois`, `work_orders`, `edit_versions`,
-  `edit_version_features`, `edit_version_associations`, `edit_version_commands`,
-  `edit_version_change_events`.
+- В `utility_network` хранятся `feeders`, `network_features`, `network_associations`,
+  `network_states`, `network_edit_settings` и исходные снимки участков сети.
+- В `work_order` хранятся `aois`, `work_orders`, `work_order_sketches`,
+  `edit_versions`, `edit_version_features`, `edit_version_associations`,
+  `edit_version_commands` и `edit_version_change_events`.
 
-`utility_network` хранит актуальную инженерную сеть и baseline-срезы для
-конкретных work orders, но не владеет AOI. `work_order` хранит агрегат задачи,
-`scope.aoi` и рабочую копию baseline. Cross-schema связи между будущими сервисными границами не
-закрепляются внешними ключами: идентификаторы пользователя, work order и
-сетевого baseline связываются через repositories/application layer. Внутри одной
-схемы FK остаются допустимы для внутренних таблиц агрегата или baseline-среза.
-`work_order.work_orders.aoi_id` имеет FK только на `work_order.aois.id`.
+`utility_network.default_states` закрепляет исходный снимок за конкретным нарядом по уникальному
+`work_order_id`. Его объекты находятся в `utility_network.default_state_features`, связи —
+в `utility_network.default_state_associations`. Поле `network_state_id` ссылается на
+`utility_network.network_states`, а `base_network_revision` фиксирует ревизию сети.
+`work_order.work_order_sketches` хранит редакции эскиза. Эскиз ссылается на свой наряд внешним
+ключом внутри `work_order`, а на снимок и объект сети — по идентификаторам.
+Область работ задаёт `work_order.work_orders.aoi_id` со ссылкой на `work_order.aois.id`.
+При команде «Начать» рабочая версия получает копии геометрии и связей из закреплённого снимка.
+Для каждого объекта сервер преобразует строковое значение сетевого `FeatureType` в
+`EditVersionFeatureType` контекста `work_order`. В `work_order.edit_version_features.feature_type`
+записывается один из кодов `junction`, `line` или `device`. Для каждой связи сервер
+преобразует значение сетевого `AssociationType` в `EditVersionAssociationType` наряда.
+В `work_order.edit_version_associations.association_type` сохраняется исходный код
+`connectivity`, `containment` или `attachment`. [Создание рабочей версии](../../apps/backend/utility_service/infrastructure/postgresql/repositories/edit_version_repository.py)
 
 Каждая feature table содержит:
 

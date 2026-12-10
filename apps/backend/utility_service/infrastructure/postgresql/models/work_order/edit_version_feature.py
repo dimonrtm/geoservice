@@ -18,10 +18,10 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from utility_service.infrastructure.postgresql.models.base import Base
-from utility_service.infrastructure.postgresql.models.utility_network.network_feature import (
-    FeatureType,
+from utility_service.domain_services.work_order.edit_version_feature_type import (
+    EditVersionFeatureType,
 )
+from utility_service.infrastructure.postgresql.models.base import Base
 from utility_service.infrastructure.postgresql.models.work_order.edit_version import EditVersion
 
 
@@ -94,9 +94,9 @@ class EditVersionFeature(Base):
         default=uuid.uuid4,
     )
     asset_code: Mapped[str] = mapped_column(String(100), nullable=False)
-    feature_type: Mapped[FeatureType] = mapped_column(
+    feature_type: Mapped[EditVersionFeatureType] = mapped_column(
         SAEnum(
-            FeatureType,
+            EditVersionFeatureType,
             name="edit_version_feature_type",
             native_enum=False,
             create_constraint=False,

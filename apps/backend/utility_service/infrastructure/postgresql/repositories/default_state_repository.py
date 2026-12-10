@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -9,15 +10,9 @@ from sqlalchemy import DateTime, Integer, String, text
 from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from utility_service.infrastructure.postgresql.models.utility_network import (
-    DefaultStateStatus,
-)
-from utility_service.infrastructure.postgresql.models.utility_network.network_association import (
-    AssociationType,
-)
-from utility_service.infrastructure.postgresql.models.utility_network.network_feature import (
-    FeatureType,
-)
+from utility_service.domain_services.utility_network.association_type import AssociationType
+from utility_service.domain_services.utility_network.feature_type import FeatureType
+from utility_service.infrastructure.postgresql.models.utility_network import DefaultStateStatus
 from utility_service.infrastructure.postgresql.repository_rows.edit_geometry import (
     EditGeometryBaseline,
     EditGeometryDefaultState,
@@ -26,6 +21,9 @@ from utility_service.infrastructure.postgresql.repository_rows.edit_geometry imp
 
 
 SQL_DIRECTORY = Path(__file__).resolve().parents[1] / "sql"
+WORK_ORDER_SNAPSHOT_MAP_SQL = text(
+    (SQL_DIRECTORY / "work_order_preview.sql").read_text(encoding="utf-8")
+)
 DEFAULT_STATE_AGGREGATE_SQL_PATH = SQL_DIRECTORY / "default_state_aggregate.sql"
 GEOMETRY_BASELINE_SQL = text(
     (SQL_DIRECTORY / "default_state_geometry_baseline.sql").read_text(encoding="utf-8")
@@ -108,6 +106,16 @@ COMPARISON_BASELINE_SQL = text(
 class DefaultStateRepository:
     def __init__(self, session: AsyncSession):
         self.session = session
+
+    async def read_work_area_from_pinned_snapshot(
+        self, work_order_id: UUID, work_area_geometry: dict
+    ) -> dict | None:
+        snapshot_rows = await self.session.execute(
+            WORK_ORDER_SNAPSHOT_MAP_SQL,
+            {"work_order_id": work_order_id, "work_area_geojson": json.dumps(work_area_geometry)},
+        )
+        work_area_snapshot = snapshot_rows.mappings().one_or_none()
+        return dict(work_area_snapshot) if work_area_snapshot else None
 
     async def read_comparison_baseline(self, default_state_id: UUID) -> ComparisonBaseline | None:
         result = await self.session.execute(

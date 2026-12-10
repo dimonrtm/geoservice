@@ -10,6 +10,7 @@ from utility_service.infrastructure.postgresql.models.utility_network import (
     Feeder,
     NetworkAssociation,
     NetworkFeature,
+    NetworkState,
 )
 
 
@@ -21,6 +22,7 @@ class FeederAggregateRow:
     is_active: bool
     features_data: list[dict[str, Any]]
     associations_data: list[dict[str, Any]]
+    network_revision: int | None = None
 
 
 class UtilityNetworkRepository:
@@ -107,6 +109,10 @@ class UtilityNetworkRepository:
                 Feeder.code,
                 Feeder.name,
                 Feeder.is_active,
+                select(NetworkState.current_revision)
+                .where(NetworkState.name == "default")
+                .scalar_subquery()
+                .label("network_revision"),
                 features_data.label("features_data"),
                 associations_data.label("associations_data"),
             ).where(Feeder.id == feeder_id)
@@ -121,4 +127,5 @@ class UtilityNetworkRepository:
             is_active=row.is_active,
             features_data=row.features_data,
             associations_data=row.associations_data,
+            network_revision=row.network_revision,
         )

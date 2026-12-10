@@ -126,6 +126,10 @@ export function createNavigationWorkflow(ports: EditorWorkflowPorts) {
     }
     if (store.workspaceInteractionLocked) return;
     editorSession.clearOpenedWorkspace({ force: true });
+    if (target.kind === "official-network") {
+      store.showOfficialNetwork(ports.auth.sessionId);
+      return;
+    }
     workOrders.selectWorkOrder(target.workOrderId);
   }
   async function resolveNavigation(

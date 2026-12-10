@@ -1,7 +1,11 @@
-from typing import cast
+from __future__ import annotations
 
-from utility_service.infrastructure.postgresql.models.user import User
+from typing import TYPE_CHECKING, cast
+
 from utility_service.use_cases.dtos import AuthRole, AuthUserDTO
+
+if TYPE_CHECKING:
+    from utility_service.infrastructure.postgresql.models.user import User
 
 
 def to_auth_user_dto(user: User) -> AuthUserDTO:

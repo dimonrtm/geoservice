@@ -16,12 +16,10 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from utility_service.domain_services.utility_network.feature_type import FeatureType
 from utility_service.infrastructure.postgresql.models.base import Base
 from utility_service.infrastructure.postgresql.models.utility_network.default_state import (
     DefaultState,
-)
-from utility_service.infrastructure.postgresql.models.utility_network.network_feature import (
-    FeatureType,
 )
 
 

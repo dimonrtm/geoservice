@@ -5,10 +5,10 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
-        exclude: ^infra/docker-compose\.smoke\.yml$
+        exclude: &compose_with_extension_tags ^infra/docker-compose\.(smoke|sprint3)\.yml$
       - id: check-yaml
         name: check yaml (Compose extension tags)
-        files: ^infra/docker-compose\.smoke\.yml$
+        files: *compose_with_extension_tags
         args: ["--unsafe"]
       - id: check-json
         exclude: ^apps/frontend/tsconfig\.(app|node)\.json$

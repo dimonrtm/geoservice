@@ -2,10 +2,8 @@ from dataclasses import dataclass, field
 from typing import Any
 from uuid import UUID
 
-from utility_service.infrastructure.postgresql.models.utility_network import (
-    AssociationType,
-    FeatureType,
-)
+from utility_service.domain_services.utility_network.association_type import AssociationType
+from utility_service.infrastructure.postgresql.models.utility_network import FeatureType
 
 
 UTILITY_FEEDER_ID = UUID("6c13a4d8-8d67-4fb3-a1f9-4ea5ab7f0101")

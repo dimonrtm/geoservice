@@ -1,9 +1,12 @@
 from sqlalchemy import CheckConstraint, ForeignKeyConstraint, UniqueConstraint
 from sqlalchemy.orm import configure_mappers
 
+from utility_service.domain_services.utility_network.association_type import AssociationType
+from utility_service.domain_services.work_order.edit_version_association_type import (
+    EditVersionAssociationType,
+)
 from utility_service.infrastructure.postgresql.models.user import User
 from utility_service.infrastructure.postgresql.models.utility_network import (
-    AssociationType,
     DefaultState,
     DefaultStateAssociation,
     DefaultStateFeature,
@@ -11,6 +14,7 @@ from utility_service.infrastructure.postgresql.models.utility_network import (
     Feeder,
     FeatureType,
     NetworkAssociation,
+    NetworkEditSettings,
     NetworkFeature,
     NetworkState,
 )
@@ -21,6 +25,7 @@ from utility_service.infrastructure.postgresql.models.work_order import (
     EditVersionFeature,
     EditVersionStatus,
     WorkOrder,
+    WorkOrderSketch,
     WorkOrderStatus,
 )
 
@@ -46,6 +51,7 @@ def foreign_key_targets(model: type) -> set[str]:
 def test_utility_network_package_exports_public_contract() -> None:
     from utility_service.infrastructure.postgresql.models import utility_network
 
+    assert utility_network.AssociationType is AssociationType
     assert set(utility_network.__all__) == {
         "AssociationType",
         "DefaultState",
@@ -55,6 +61,7 @@ def test_utility_network_package_exports_public_contract() -> None:
         "Feeder",
         "FeatureType",
         "NetworkAssociation",
+        "NetworkEditSettings",
         "NetworkFeature",
         "NetworkState",
     }
@@ -74,6 +81,7 @@ def test_work_order_package_exports_public_contract() -> None:
         "EditVersionFeature",
         "EditVersionStatus",
         "WorkOrder",
+        "WorkOrderSketch",
         "WorkOrderStatus",
     }
 
@@ -91,7 +99,8 @@ def test_work_order_models_use_work_order_schema() -> None:
     assert EditVersionAssociation.__table__.schema == "work_order"
 
 
-def test_new_utility_baseline_models_use_utility_network_schema() -> None:
+def test_network_state_settings_and_baselines_use_utility_network_schema() -> None:
+    assert foreign_key_targets(NetworkEditSettings) == {"utility_network.network_states.id"}
     assert NetworkState.__table__.schema == "utility_network"
     assert DefaultState.__table__.schema == "utility_network"
     assert DefaultStateFeature.__table__.schema == "utility_network"
@@ -99,6 +108,7 @@ def test_new_utility_baseline_models_use_utility_network_schema() -> None:
 
 
 def test_work_order_has_no_cross_schema_foreign_keys() -> None:
+    assert foreign_key_targets(WorkOrderSketch) == {"work_order.work_orders.id"}
     assert foreign_key_targets(WorkOrder) == {"work_order.aois.id"}
     assert foreign_key_targets(EditVersion) == {"work_order.work_orders.id"}
     assert foreign_key_targets(EditVersionFeature) == {"work_order.edit_versions.id"}
@@ -109,9 +119,8 @@ def test_work_order_has_no_cross_schema_foreign_keys() -> None:
     }
 
 
-def test_default_state_uses_plain_work_order_reference() -> None:
-    assert "work_order_id" in DefaultState.__table__.c
-    assert "work_order.work_orders.id" not in foreign_key_targets(DefaultState)
+def test_default_state_keeps_work_order_identity_by_value() -> None:
+    assert not DefaultState.__table__.c.work_order_id.foreign_keys
 
 
 def test_work_order_aoi_metadata_contains_geometry_guards() -> None:
@@ -225,6 +234,10 @@ def test_association_type_values_are_stable_strings() -> None:
         "containment",
         "attachment",
     }
+    for model in (NetworkAssociation, DefaultStateAssociation):
+        assert model.__table__.c.association_type.type.enum_class is AssociationType
+    edit_association_column = EditVersionAssociation.__table__.c.association_type
+    assert edit_association_column.type.enum_class is EditVersionAssociationType
 
 
 def test_network_association_metadata_contains_all_guards() -> None:
@@ -403,6 +416,12 @@ def test_default_state_metadata_contains_work_order_baseline_guards() -> None:
 
 def test_default_state_foreign_keys_stay_inside_utility_network() -> None:
     assert foreign_key_targets(DefaultState) == {"utility_network.network_states.id"}
+    assert foreign_key_targets(DefaultStateFeature) == {"utility_network.default_states.id"}
+    assert foreign_key_targets(DefaultStateAssociation) == {
+        "utility_network.default_states.id",
+        "utility_network.default_state_features.default_state_id",
+        "utility_network.default_state_features.feature_id",
+    }
 
 
 def test_default_state_feature_metadata_preserves_future_network_ids() -> None:

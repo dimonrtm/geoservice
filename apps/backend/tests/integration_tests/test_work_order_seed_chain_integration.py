@@ -24,13 +24,17 @@ from tests.integration_tests.network_db_support import (
     require_db_tests,
     run_in_rollback_transaction,
 )
+from utility_service.domain_services.work_order.edit_version_association_type import (
+    EditVersionAssociationType,
+)
+from utility_service.domain_services.work_order.edit_version_feature_type import (
+    EditVersionFeatureType,
+)
 from utility_service.infrastructure.postgresql.models.user import User, UserRole
 from utility_service.infrastructure.postgresql.models.utility_network import (
-    AssociationType,
     DefaultState,
     DefaultStateAssociation,
     DefaultStateFeature,
-    FeatureType,
     Feeder,
     NetworkAssociation,
     NetworkFeature,
@@ -208,20 +212,30 @@ def test_seed_chain_opens_edit_version_with_full_default_state_slice() -> None:
             SEED_WORK_ORDER_SPEC.id, assignee_id
         )
 
-        edit_feature_count = await session.scalar(
-            select(func.count(EditVersionFeature.feature_id)).where(
+        copied_feature_types = await session.execute(
+            select(EditVersionFeature.asset_code, EditVersionFeature.feature_type).where(
                 EditVersionFeature.edit_version_id == result.edit_version.id
             )
         )
-        edit_association_count = await session.scalar(
-            select(func.count(EditVersionAssociation.association_id)).where(
-                EditVersionAssociation.edit_version_id == result.edit_version.id
-            )
+        copied_association_types = await session.execute(
+            select(
+                EditVersionAssociation.association_id, EditVersionAssociation.association_type
+            ).where(EditVersionAssociation.edit_version_id == result.edit_version.id)
         )
 
         assert result.created is True
-        assert edit_feature_count == 19
-        assert edit_association_count == 9
+        feature_types_by_asset_code = dict(copied_feature_types.all())
+        assert len(feature_types_by_asset_code) == 19
+        for feature in UTILITY_DATASET_SPEC.features:
+            expected_type = EditVersionFeatureType(feature.feature_type.value)
+            assert feature_types_by_asset_code[feature.asset_code] is expected_type
+        association_types_by_id = dict(copied_association_types.all())
+        assert len(association_types_by_id) == 9
+        for association in UTILITY_DATASET_SPEC.associations:
+            expected_association_type = EditVersionAssociationType(
+                association.association_type.value
+            )
+            assert association_types_by_id[association.id] is expected_association_type
 
     run_in_rollback_transaction(scenario)
 
@@ -283,7 +297,7 @@ def test_edit_version_map_excludes_association_when_endpoint_feature_is_outside_
                 edit_version_id=result.edit_version.id,
                 feature_id=outside_feature_id,
                 asset_code="OUTSIDE-AOI-001",
-                feature_type=FeatureType.JUNCTION,
+                feature_type=EditVersionFeatureType.JUNCTION,
                 geometry=WKTElement("SRID=4326;POINT(66 45)", extended=True),
                 properties={"name": "Outside AOI"},
                 network_version=1,
@@ -294,7 +308,7 @@ def test_edit_version_map_excludes_association_when_endpoint_feature_is_outside_
             EditVersionAssociation(
                 edit_version_id=result.edit_version.id,
                 association_id=outside_association_id,
-                association_type=AssociationType.CONNECTIVITY,
+                association_type=EditVersionAssociationType.CONNECTIVITY,
                 from_feature_id=inside_feature.feature_id,
                 to_feature_id=outside_feature_id,
                 properties={"reason": "endpoint outside AOI"},

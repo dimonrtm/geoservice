@@ -15,7 +15,7 @@ from seeds.services.seed_utility_dataset_service import SeedUtilityDatasetServic
 from seeds.services.seed_work_order_service import SeedWorkOrderService
 from seeds.specs.seed_demo_user_specs import SEED_DEMO_USER_SPECS
 from seeds.specs.seed_utility_dataset_specs import UTILITY_DATASET_SPEC
-from seeds.specs.seed_work_order_specs import SEED_WORK_ORDER_SPEC
+from seeds.specs.seed_work_order_specs import SEED_WORK_ORDER_AOI_SPEC, SEED_WORK_ORDER_SPEC
 from tests.integration_tests.network_db_support import run_in_rollback_transaction
 from utility_service.infrastructure.postgresql.consistency import (
     CrossContextConsistencyChecker,
@@ -27,7 +27,6 @@ from utility_service.infrastructure.postgresql.models.utility_network import (
     DefaultState,
     DefaultStateAssociation,
     DefaultStateFeature,
-    DefaultStateStatus,
     Feeder,
     NetworkAssociation,
     NetworkFeature,
@@ -37,6 +36,7 @@ from utility_service.infrastructure.postgresql.models.work_order import (
     EditVersion,
     EditVersionAssociation,
     WorkOrder,
+    WorkOrderSketch,
 )
 from utility_service.use_cases.deps import get_open_edit_version_service
 
@@ -48,6 +48,7 @@ async def remove_cross_context_seed_state(session: AsyncSession) -> None:
     await session.execute(delete(DefaultStateAssociation))
     await session.execute(delete(DefaultStateFeature))
     await session.execute(delete(DefaultState))
+    await session.execute(delete(WorkOrderSketch))
     await session.execute(delete(WorkOrder))
     await session.execute(delete(AOI))
     await session.execute(
@@ -125,6 +126,35 @@ def test_seeded_database_has_consistent_cross_context_links() -> None:
     run_in_rollback_transaction(scenario)
 
 
+def test_checker_reports_missing_work_order_for_default_state() -> None:
+    async def scenario(session: AsyncSession) -> None:
+        await ensure_clean_seed_chain(session)
+        default_state = await session.scalar(
+            select(DefaultState).where(DefaultState.work_order_id == SEED_WORK_ORDER_SPEC.id)
+        )
+        assert default_state is not None
+        missing_work_order_id = uuid4()
+        default_state.work_order_id = missing_work_order_id
+        await session.flush()
+
+        report = await CrossContextConsistencyChecker(session).run()
+
+        assert report.ok is False
+        assert report.error_count == 1
+        issue = issue_by_name(report, "default_state_work_order_exists")
+        assert issue.source == "utility_network.default_states.work_order_id"
+        assert issue.target == "work_order.work_orders.id"
+        assert issue.count == 1
+        assert issue.sample_rows == [
+            {
+                "defaultStateId": str(default_state.id),
+                "workOrderId": str(missing_work_order_id),
+            }
+        ]
+
+    run_in_rollback_transaction(scenario)
+
+
 def test_checker_reports_orphan_edit_version_owner_user() -> None:
     async def scenario(session: AsyncSession) -> None:
         edit_version = await ensure_open_seed_edit_version(session)
@@ -152,20 +182,16 @@ def test_checker_reports_orphan_edit_version_owner_user() -> None:
 def test_checker_reports_edit_version_default_state_work_order_mismatch() -> None:
     async def scenario(session: AsyncSession) -> None:
         edit_version = await ensure_open_seed_edit_version(session)
-        original_default_state = await session.scalar(
-            select(DefaultState).where(DefaultState.id == edit_version.default_state_id)
+        other_order = WorkOrder(
+            code="WO-CHECK",
+            title="Контрольный наряд",
+            aoi_id=SEED_WORK_ORDER_AOI_SPEC.id,
+            assignee_user_id=edit_version.owner_user_id,
+            created_by_user_id=edit_version.owner_user_id,
         )
-        assert original_default_state is not None
-        mismatched_work_order_id = uuid4()
-        mismatched_default_state = DefaultState(
-            work_order_id=mismatched_work_order_id,
-            network_state_id=original_default_state.network_state_id,
-            base_network_revision=original_default_state.base_network_revision,
-            status=DefaultStateStatus.ACTIVE,
-        )
-        session.add(mismatched_default_state)
+        session.add(other_order)
         await session.flush()
-        edit_version.default_state_id = mismatched_default_state.id
+        edit_version.work_order_id = other_order.id
         await session.flush()
 
         report = await CrossContextConsistencyChecker(session).run(
@@ -178,9 +204,9 @@ def test_checker_reports_edit_version_default_state_work_order_mismatch() -> Non
         assert issue.sample_rows == [
             {
                 "editVersionId": str(edit_version.id),
-                "editVersionWorkOrderId": str(edit_version.work_order_id),
-                "defaultStateId": str(mismatched_default_state.id),
-                "defaultStateWorkOrderId": str(mismatched_work_order_id),
+                "editVersionWorkOrderId": str(other_order.id),
+                "defaultStateId": str(edit_version.default_state_id),
+                "defaultStateWorkOrderId": str(SEED_WORK_ORDER_SPEC.id),
             }
         ]
 

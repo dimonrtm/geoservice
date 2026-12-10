@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 enableAutoUnmount(afterEach);
 
-vi.mock("./config/app", () => ({ appName: "Сети Уфы" }));
+vi.mock("./config/app", () => ({ appName: "Сети Уфы", officialFeederId: "" }));
 
 vi.mock("./components/LoginScreen.vue", () => ({
   default: {

@@ -10,6 +10,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from utility_service.domain_services.edit_geometry.policy import GeometryPolicy
 from utility_service.domain_services.edit_geometry.canonicalization import prepare_geometry
 from utility_service.domain_services.edit_geometry.types import GeometryValue
+from utility_service.domain_services.work_order.edit_version_association_type import (
+    EditVersionAssociationType,
+)
+from utility_service.domain_services.work_order.edit_version_feature_type import (
+    EditVersionFeatureType,
+)
 from utility_service.domain_services.edit_geometry.save_policy import (
     EditRejection,
     NeedStoredSpatial,
@@ -302,7 +308,7 @@ class EditVersionRepository:
                     edit_version_id=edit_version.id,
                     feature_id=feature.feature_id,
                     asset_code=feature.asset_code,
-                    feature_type=feature.feature_type,
+                    feature_type=EditVersionFeatureType(feature.feature_type.value),
                     geometry=feature.geometry,
                     properties=dict(feature.properties),
                     network_version=feature.network_version,
@@ -318,7 +324,7 @@ class EditVersionRepository:
                 EditVersionAssociation(
                     edit_version_id=edit_version.id,
                     association_id=association.association_id,
-                    association_type=association.association_type,
+                    association_type=EditVersionAssociationType(association.association_type.value),
                     from_feature_id=association.from_feature_id,
                     to_feature_id=association.to_feature_id,
                     properties=dict(association.properties),

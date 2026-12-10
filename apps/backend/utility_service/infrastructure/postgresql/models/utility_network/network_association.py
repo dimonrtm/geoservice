@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import enum
 import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -18,17 +17,12 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from utility_service.domain_services.utility_network.association_type import AssociationType
 from utility_service.infrastructure.postgresql.models.base import Base
 
 if TYPE_CHECKING:
     from .feeder import Feeder
     from .network_feature import NetworkFeature
-
-
-class AssociationType(str, enum.Enum):
-    CONNECTIVITY = "connectivity"
-    CONTAINMENT = "containment"
-    ATTACHMENT = "attachment"
 
 
 class NetworkAssociation(Base):

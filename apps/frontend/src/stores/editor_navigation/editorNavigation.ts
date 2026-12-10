@@ -9,14 +9,20 @@ import {
   type SaveAttempt,
 } from "@/editor/editorWorkflowContracts";
 import { defineStore } from "pinia";
+import {
+  readOfficialNetworkSession,
+  storeOfficialNetworkSession,
+} from "./officialNetworkScreenStorage";
 
 type EditorNavigationState = {
+  isOfficialNetworkVisible: boolean;
   navigation: NavigationContext | null;
   navigationError: string | null;
   logoutAttempt: { id: string; sessionId: string; sessionEpoch: number } | null;
 };
 export const useEditorNavigationStore = defineStore("editorNavigation", {
   state: (): EditorNavigationState => ({
+    isOfficialNetworkVisible: false,
     navigation: null,
     navigationError: null,
     logoutAttempt: null,
@@ -32,6 +38,14 @@ export const useEditorNavigationStore = defineStore("editorNavigation", {
     },
   },
   actions: {
+    showOfficialNetwork(sessionId: string | null): void {
+      this.isOfficialNetworkVisible = true;
+      storeOfficialNetworkSession(sessionId);
+    },
+    returnToRoleHome(): void {
+      this.isOfficialNetworkVisible = false;
+      storeOfficialNetworkSession(null);
+    },
     startNavigationSave(id: string): boolean {
       if (this.navigation?.id !== id || this.navigation.phase !== "dirty")
         return false;
@@ -86,8 +100,14 @@ export const useEditorNavigationStore = defineStore("editorNavigation", {
       this.navigation = null;
       return context.target;
     },
-    resetNavigationState(): void {
+    resetNavigationState(restoredSessionId: string | null = null): void {
       this.$reset();
+      if (
+        restoredSessionId &&
+        readOfficialNetworkSession() === restoredSessionId
+      )
+        this.isOfficialNetworkVisible = true;
+      else storeOfficialNetworkSession(null);
     },
     requestNavigation(target: NavigationTarget): string | null {
       return requireEditorWorkflow(this).navigation.requestNavigation(target);

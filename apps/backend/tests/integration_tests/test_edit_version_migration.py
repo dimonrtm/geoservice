@@ -245,6 +245,7 @@ def test_edit_version_migration_upgrade_downgrade_upgrade_cycle() -> None:
     config = alembic_config()
 
     try:
+        command.downgrade(config, PREVIOUS_REVISION)
         command.upgrade(config, SCHEMA_REPAIR_REVISION)
         assert_edit_version_schema_contract()
 

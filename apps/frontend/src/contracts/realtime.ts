@@ -1,5 +1,6 @@
 import { isApiFeature } from "@/contracts/api";
 import { isRecord, isString } from "@/contracts/geojson";
+import { isPositiveSafeInteger } from "@/contracts/numbers";
 import type { ApiFeature } from "@/contracts/geojson";
 
 export type RealtimeConnectedEvent = {
@@ -114,8 +115,6 @@ function isFeatureDeletedEvent(raw: unknown): raw is FeatureDeletedEvent {
     hasBaseFeatureRealtimeFields(raw) &&
     isString(raw.featureId) &&
     (raw.deletedVersion === undefined ||
-      (typeof raw.deletedVersion === "number" &&
-        Number.isSafeInteger(raw.deletedVersion) &&
-        raw.deletedVersion > 0))
+      isPositiveSafeInteger(raw.deletedVersion))
   );
 }

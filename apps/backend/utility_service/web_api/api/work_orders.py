@@ -9,17 +9,19 @@ from utility_service.use_cases.deps import (
     get_edit_version_service,
     get_open_edit_version_service,
     get_work_order_service,
+    get_work_order_preview_service,
     get_edit_version_read_service,
 )
 from utility_service.use_cases.dtos import AuthUserDTO
 from utility_service.use_cases.schemas.edit_version import EditVersionOut, OpenEditVersionOut
-from utility_service.use_cases.schemas.work_order import AssignedWorkOrdersOut
+from utility_service.use_cases.schemas.work_order import AssignedWorkOrdersOut, OrderPreview
 from utility_service.use_cases.schemas.edit_version.change_set import VersionChangeSetOut
 from utility_service.use_cases.schemas.edit_version.feature_baseline import FeatureBaselineOut
 from utility_service.use_cases.schemas.edit_version.version_map import EditVersionMapOut
 from utility_service.use_cases.services.open_edit_version import OpenEditVersionService
 from utility_service.use_cases.services.edit_version_service import EditVersionService
 from utility_service.use_cases.services.work_order_service import WorkOrderService
+from utility_service.use_cases.services.work_order_preview_service import WorkOrderPreviewService
 from utility_service.use_cases.services.edit_version_read_service import EditVersionReadService
 from utility_service.web_api.api.auth import require_editor
 from utility_service.web_api.api.error_handling.work_order_edit_route import WorkOrderEditRoute
@@ -33,6 +35,40 @@ from utility_service.use_cases.schemas.edit_version.geometry_contract import Geo
 
 work_orders_router = APIRouter(prefix="/api/v1/work-orders", tags=["work-orders"])
 work_order_edit_router = APIRouter(route_class=WorkOrderEditRoute)
+
+
+@work_orders_router.get("/{work_order_id}/preview", response_model=OrderPreview)
+async def read_order_preview(
+    work_order_id: UUID,
+    current_editor: AuthUserDTO = Depends(require_editor),
+    work_order_preview_service: WorkOrderPreviewService = Depends(get_work_order_preview_service),
+) -> OrderPreview:
+    return await work_order_preview_service.preview_assigned_work_order(
+        current_editor, work_order_id
+    )
+
+
+@work_orders_router.get(
+    "/{work_order_id}/sketches/{sketch_id}/revisions/{revision}", response_class=Response
+)
+async def read_order_sketch(
+    work_order_id: UUID,
+    sketch_id: UUID,
+    revision: int,
+    current_editor: AuthUserDTO = Depends(require_editor),
+    work_order_preview_service: WorkOrderPreviewService = Depends(get_work_order_preview_service),
+) -> Response:
+    sketch_content = await work_order_preview_service.open_work_order_sketch_revision(
+        current_editor, work_order_id, sketch_id, revision
+    )
+    return Response(
+        sketch_content,
+        media_type="image/svg+xml",
+        headers={
+            "Cache-Control": "private, no-store",
+            "Content-Security-Policy": "sandbox; default-src 'none'; style-src 'unsafe-inline'",
+        },
+    )
 
 
 @work_orders_router.get(

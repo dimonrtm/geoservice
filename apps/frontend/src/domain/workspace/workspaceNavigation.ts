@@ -1,4 +1,5 @@
 export type NavigationTarget =
+  | { kind: "official-network" }
   | { kind: "work-order"; workOrderId: string }
   | { kind: "logout" };
 export type NavigationChoice = "save" | "discard" | "leave" | "stay";

@@ -3,8 +3,8 @@ title: Реестр Изменений Нод Code_wiki
 type: state
 status: active
 created: 2026-05-30
-updated: 2026-11-21
-source: repository-change:2026-11-17
+updated: 2026-12-09
+source: repository-change:2026-12-09
 tags: [repository-change, code-wiki, ingest]
 ---
 
@@ -21,6 +21,7 @@ tags: [repository-change, code-wiki, ingest]
 
 | Дата | Нода | Причина | Источник |
 | --- | --- | --- | --- |
+| 2026-12-09 | [[архитектура/data_model]] | Эскиз принадлежит наряду. При создании рабочей версии наряд преобразует типы объектов и связей снимка в собственные `EditVersionFeatureType` и `EditVersionAssociationType`. | [Схема эскиза и настроек](../../apps/backend/utility_service/infrastructure/postgresql/alembic/versions/d003f1a20101_office_preview.py), [создание рабочей версии](../../apps/backend/utility_service/infrastructure/postgresql/repositories/edit_version_repository.py) |
 | 2026-11-17 | [[архитектура/frontend]] | Распределение состояния редактора и сборка workflow на экземпляр Pinia. | [Проверка F1](../../docs/full_refactoring/2026-11-17-stage-2-f1-verification.md) |
 | 2026-11-17 | [[архитектура/frontend_save_recovery]] | Связь RecoveryHost с runtime и проверка актуальности завершений Save/Revert. | [Проверка F1](../../docs/full_refactoring/2026-11-17-stage-2-f1-verification.md) |
 | 2026-11-10 | [[архитектура/backend]] | Независимость domain_services, отдельная ошибка bbox и принадлежность ORM registry persistence-слою. | Принятый дизайн CQ-01; bbox, feature_registry, exception_handlers, architecture boundaries |

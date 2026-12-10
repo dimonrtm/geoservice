@@ -21,6 +21,7 @@ from tests.integration_tests.network_db_support import require_db_tests
 
 
 PREVIOUS_REVISION = "c8e3f0a5b7d9"
+BROWSER_AUTH_REVISION = "e9f1a2b3c4d5"
 APP_ROOT = Path(__file__).resolve().parents[2]
 OLD_REVOCATION = datetime(
     2020,
@@ -232,7 +233,7 @@ def test_upgrade_ends_legacy_credentials_and_preserves_business_rows(migration_d
         before = run_database(business_snapshot)
         command.upgrade(
             config,
-            "head",
+            BROWSER_AUTH_REVISION,
         )
 
         async def verify(connection):
@@ -480,6 +481,7 @@ def test_downgrade_does_not_reactivate_legacy_credentials():
         )
 
     try:
+        command.downgrade(config, BROWSER_AUTH_REVISION)
         run_database(seed_active)
         before = run_database(business_snapshot)
         command.downgrade(
@@ -490,7 +492,7 @@ def test_downgrade_does_not_reactivate_legacy_credentials():
         assert run_database(business_snapshot) == before
         command.upgrade(
             config,
-            "head",
+            BROWSER_AUTH_REVISION,
         )
         run_database(verify)
     finally:

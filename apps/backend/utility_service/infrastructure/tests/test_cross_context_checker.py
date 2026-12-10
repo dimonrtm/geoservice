@@ -300,7 +300,7 @@ def test_sample_rows_serialize_jsonable_values_recursively() -> None:
     ]
 
 
-def test_default_cross_context_check_registry_contains_first_increment_contract() -> None:
+def test_default_cross_context_check_registry_contains_expected_checks() -> None:
     check_names = [check.name for check in ALL_CROSS_CONTEXT_CHECKS]
 
     assert check_names == [

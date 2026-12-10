@@ -4,6 +4,7 @@ import { fetchMe } from "@/api/auth";
 import { getBrowserSessionCoordinator } from "@/auth/browserSessionCoordinator";
 import { installBrowserAuthEnvironment } from "@/test/browserAuthEnvironment";
 import { useAuthStore } from "@/stores/auth";
+import { useEditorNavigationStore } from "@/stores/editor_navigation/editorNavigation";
 import { useEditVersionDraftStore } from "@/stores/edit_version/editVersionDraft";
 import { editorTestContext } from "@/test/editorTestContext";
 import {
@@ -25,6 +26,37 @@ import { installEditorRuntime } from "./editorRuntime";
 import { requireEditorWorkflow } from "./editorRuntimeBinding";
 
 beforeEach(() => sessionStorage.clear());
+it("restores the official map only for the session and tab that opened it", () => {
+  function loadPage(sessionId: string) {
+    const pinia = setActivePinia(createPinia());
+    const runtime = installEditorRuntime(pinia);
+    useAuthStore(pinia).setAuth(
+      "token",
+      { id: "actor", email: "editor@local", role: "editor" },
+      { sessionId, cause: "initial-restore" },
+    );
+    return { runtime, navigation: useEditorNavigationStore(pinia) };
+  }
+  const first = loadPage("sid-a");
+  first.runtime.workflow.requestNavigation({ kind: "official-network" });
+  expect(first.navigation.isOfficialNetworkVisible).toBe(true);
+  first.runtime.dispose();
+
+  const reloaded = loadPage("sid-a");
+  expect(reloaded.navigation.isOfficialNetworkVisible).toBe(true);
+  reloaded.navigation.returnToRoleHome();
+  reloaded.runtime.dispose();
+
+  const home = loadPage("sid-a");
+  expect(home.navigation.isOfficialNetworkVisible).toBe(false);
+  home.runtime.workflow.requestNavigation({ kind: "official-network" });
+  home.runtime.dispose();
+
+  const newSession = loadPage("sid-b");
+  expect(newSession.navigation.isOfficialNetworkVisible).toBe(false);
+  newSession.runtime.dispose();
+});
+
 it("disposes its recovery host and Revert watcher exactly once", () => {
   const pinia = createPinia();
   setActivePinia(pinia);

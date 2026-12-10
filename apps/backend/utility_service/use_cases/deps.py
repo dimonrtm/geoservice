@@ -31,7 +31,12 @@ from utility_service.infrastructure.postgresql.repositories.websocket_ticket_rep
 from utility_service.infrastructure.postgresql.repositories.work_order_repository import (
     WorkOrderRepository,
 )
-from utility_service.infrastructure.postgresql.session import SessionFactory, engine, get_session
+from utility_service.infrastructure.postgresql.session import (
+    SessionFactory,
+    engine,
+    get_consistent_read_session,
+    get_session,
+)
 from utility_service.use_cases.services.auth_session_service import AuthSessionService
 from utility_service.use_cases.services.auth_session_access_service import AuthSessionAccessService
 from utility_service.use_cases.services.auth_service import AuthService
@@ -42,6 +47,10 @@ from utility_service.use_cases.services.open_edit_version import OpenEditVersion
 from utility_service.use_cases.services.edit_version_service import EditVersionService
 from utility_service.use_cases.services.layer_service import LayerService
 from utility_service.use_cases.services.utility_network_service import UtilityNetworkService
+from utility_service.use_cases.services.official_network_read_service import (
+    OfficialNetworkReadService,
+)
+from utility_service.use_cases.services.work_order_preview_service import WorkOrderPreviewService
 from utility_service.use_cases.services.websocket_ticket_service import WebSocketTicketService
 from utility_service.use_cases.services.work_order_service import WorkOrderService
 from utility_service.use_cases.services.edit_version_read_service import EditVersionReadService
@@ -99,6 +108,18 @@ def get_utility_network_service(
         session,
         UtilityNetworkRepository(session),
     )
+
+
+def get_official_network_read_service(
+    session: AsyncSession = Depends(get_session),
+) -> OfficialNetworkReadService:
+    return OfficialNetworkReadService(UtilityNetworkRepository(session))
+
+
+def get_work_order_preview_service(
+    session: AsyncSession = Depends(get_consistent_read_session),
+) -> WorkOrderPreviewService:
+    return WorkOrderPreviewService(WorkOrderRepository(session), DefaultStateRepository(session))
 
 
 def get_work_order_service(

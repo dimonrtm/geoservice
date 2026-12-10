@@ -1,3 +1,4 @@
+import { isPositiveSafeInteger } from "../numbers";
 import type { WorkspaceResponse } from "../work_order/work-orders";
 import {
   copyGeometry,
@@ -118,8 +119,7 @@ export function parseRecoveryRecord(
         workOrderId: command.target.workOrderId,
         editVersionId: command.target.editVersionId,
       }) ||
-    !Number.isSafeInteger(value.revision) ||
-    Number(value.revision) < 1 ||
+    !isPositiveSafeInteger(value.revision) ||
     typeof value.readbackRequired !== "boolean" ||
     typeof value.requiresAccessConfirmation !== "boolean" ||
     !Array.isArray(value.blocks) ||

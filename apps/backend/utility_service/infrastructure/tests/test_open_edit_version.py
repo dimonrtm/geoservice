@@ -9,14 +9,60 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from utility_service.domain_services.edit_geometry.policy import GeometryPolicy
+from utility_service.domain_services.utility_network.association_type import AssociationType
+from utility_service.domain_services.work_order.edit_version_association_type import (
+    EditVersionAssociationType,
+)
 from utility_service.infrastructure.postgresql.models.user import User, UserRole
-from utility_service.infrastructure.postgresql.models.work_order import EditVersion, WorkOrder
+from utility_service.infrastructure.postgresql.models.work_order import (
+    EditVersion,
+    EditVersionAssociation,
+    WorkOrder,
+)
 from utility_service.infrastructure.postgresql.open_edit_version import (
     OpenVersionConflict,
     PostgresOpenEditVersionTransactions,
 )
+from utility_service.infrastructure.postgresql.repositories.default_state_repository import (
+    DefaultStateAssociationCopy,
+)
+from utility_service.infrastructure.postgresql.repositories.edit_version_repository import (
+    EditVersionRepository,
+)
 
 INDEX = "uq_edit_versions_open_work_order"
+
+
+@pytest.mark.parametrize("snapshot_type", list(AssociationType))
+def test_creating_edit_version_converts_snapshot_association_type_before_flush(snapshot_type):
+    async def run():
+        snapshot_association = DefaultStateAssociationCopy(
+            default_state_id=uuid4(),
+            association_id=uuid4(),
+            association_type=snapshot_type,
+            from_feature_id=uuid4(),
+            to_feature_id=uuid4(),
+            properties={},
+            network_version=1,
+        )
+        async with AsyncSession() as session:
+            session.flush = AsyncMock()
+            await EditVersionRepository(session).create_open_edit_version(
+                work_order_id=uuid4(),
+                default_state_id=snapshot_association.default_state_id,
+                base_network_revision=1,
+                default_features=[],
+                default_associations=[snapshot_association],
+                owner_user_id=uuid4(),
+                geometry_policy=GeometryPolicy(Decimal("0.0000001")),
+            )
+            (copied_association,) = (
+                entity for entity in session.new if isinstance(entity, EditVersionAssociation)
+            )
+            expected_type = EditVersionAssociationType(snapshot_type.value)
+            assert copied_association.association_type is expected_type
+
+    asyncio.run(run())
 
 
 def test_open_operations_use_repository_models():

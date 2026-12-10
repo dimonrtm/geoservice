@@ -45,11 +45,9 @@ from utility_service.infrastructure.postgresql.models.browser_auth_session impor
 from utility_service.infrastructure.postgresql.models.layer import Layer  # noqa: E402, F401
 from utility_service.infrastructure.postgresql.models.user import User  # noqa: E402, F401
 from utility_service.infrastructure.postgresql.models.utility_network import (  # noqa: E402, F401
-    AssociationType,
     DefaultState,
     DefaultStateAssociation,
     DefaultStateFeature,
-    DefaultStateStatus,
     Feeder,
     FeatureType,
     NetworkAssociation,

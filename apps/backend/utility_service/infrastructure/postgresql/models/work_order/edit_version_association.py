@@ -16,10 +16,10 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from utility_service.infrastructure.postgresql.models.base import Base
-from utility_service.infrastructure.postgresql.models.utility_network.network_association import (
-    AssociationType,
+from utility_service.domain_services.work_order.edit_version_association_type import (
+    EditVersionAssociationType,
 )
+from utility_service.infrastructure.postgresql.models.base import Base
 from utility_service.infrastructure.postgresql.models.work_order.edit_version import EditVersion
 from utility_service.infrastructure.postgresql.models.work_order.edit_version_feature import (
     EditVersionOperationState,
@@ -93,9 +93,9 @@ class EditVersionAssociation(Base):
         primary_key=True,
         default=uuid.uuid4,
     )
-    association_type: Mapped[AssociationType] = mapped_column(
+    association_type: Mapped[EditVersionAssociationType] = mapped_column(
         SAEnum(
-            AssociationType,
+            EditVersionAssociationType,
             name="edit_version_association_type",
             native_enum=False,
             create_constraint=False,
