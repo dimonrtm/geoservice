@@ -98,7 +98,9 @@ async function handleSessionLogout(): Promise<void> {
         </div>
         <div class="logoutControls">
           <button
-            v-if="officialFeederId && !editorNavigation.isOfficialNetworkVisible"
+            v-if="
+              officialFeederId && !editorNavigation.isOfficialNetworkVisible
+            "
             class="networkLink"
             @click="workflow.requestNavigation({ kind: 'official-network' })"
           >
