@@ -3,8 +3,8 @@ title: "Передать полевые изменения в офис"
 type: use-case
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis]
 confidence: inferred
 related: [Wiki/entities/network_feature, DDD_Wiki/bounded_contexts/field_work]
@@ -31,3 +31,9 @@ related: [Wiki/entities/network_feature, DDD_Wiki/bounded_contexts/field_work]
 - Осмотр с дефектом пополняет историю трубы. Доступность меняется по подтверждению отказа или ограничения эксплуатации с датой и охватом. Если списанный насос обнаружен на месте, редактор сохраняет запись о физическом присутствии, сверяет идентичность и выясняет характер отключения. При неизвестном состоянии дальнейший расчёт должен учитывать эту неопределённость. [NET-08](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-08) · [NET-16](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-16).
 
 Эти варианты приняты условной организацией. [[Wiki/policies/field_information|Правило использования полевых сведений]].
+
+## Границы наряда и остаток осмотра
+
+Бригада может передать наблюдение за границей района вместе с пакетом исходного выезда. Офис отмечает происхождение и отдельно решает, достаточно ли архивных и полевых сведений для правки или нужен связанный наряд для нового выезда. Находка сама по себе не увеличивает выполненный объём исходного поручения. [NET-22](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-22).
+
+Из трёх обязательных колодцев два осмотрены, к третьему доступа не было. Офис принимает два результата и причину пропуска. Третья позиция остаётся открытой до осмотра либо явного переноса распорядителем в другой наряд. При переносе получатель видит оба наряда и фактический результат «осмотрено два из трёх». [NET-23](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-23).

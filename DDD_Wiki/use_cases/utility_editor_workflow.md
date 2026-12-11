@@ -3,8 +3,8 @@ title: "Подготовить и опубликовать изменение с
 type: use-case
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis]
 confidence: inferred
 related: [Wiki/entities/edit_version, Wiki/policies/publication]
@@ -32,3 +32,9 @@ related: [Wiki/entities/edit_version, Wiki/policies/publication]
 Если бригада установила задвижку на сохранившейся трубе, редактор делит ребро и связывает оба участка с физической трубой. Прежний осмотр сохраняет исходную дату и охват. Например, дефект с привязкой к измеренному месту виден на соответствующем участке, а общее заключение без локализации доступно в истории трубы. [NET-05](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-05).
 
 Эти варианты приняты условной организацией. [[Wiki/policies/field_information|Правило использования полевых сведений]].
+
+## Замена части трубы и съёмка колодца
+
+При частичной замене редактор по исполнительному материалу отделяет новую вставку от сохранившейся трубы. По прежнему осмотру эксплуатация видит обследованный в тот момент объём. Локализованное замечание относится к оставшемуся месту лишь при подтверждённом совпадении с этим объёмом. [NET-17](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-17).
+
+Если отдельно сняты центр колодца и места входа труб, редактор меняет подтверждённую точку и проверяет соединения. Для производного конца проверяет правило привязки, для измеренного входа сохраняет его замер. Пока граф нельзя согласовать с измеренными точками, правка остаётся в рабочей версии. [NET-19](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-19).

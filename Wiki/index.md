@@ -3,8 +3,8 @@ title: "Предметная область редактора инженерн�
 type: index
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md; RAW_inputs/documents/2026-12-10-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-model-analysis.md"
 tags: [domain-knowledge, utility-gis]
 confidence: n/a
 related: [DDD_Wiki/index, Wiki/_registry/questions]
@@ -12,7 +12,7 @@ related: [DDD_Wiki/index, Wiki/_registry/questions]
 
 # Предметная область редактора инженерных сетей
 
-Модель описывает, как оператор поддерживает официальные данные о положении и связности инженерной сети и использует их в офисе, в поле, при отключении и после строительства. Единственный источник начального среза — обзор Utility GIS editor.
+Модель описывает, как оператор поддерживает официальные данные о положении и связности инженерной сети и использует их в офисе, в поле, при отключении и после строительства. Исходные сценарии взяты из обзора Utility GIS editor. Условия применения полевых сведений уточнены решениями условной организации от 27.11 и 10.12.2026. Для разбора прошлого отключения редактор сопоставляет прежний расчёт с данными, которые удалось подтвердить позднее. [Решения по полевым свидетельствам](../DDD_Wiki/model_health.md#полевые-сведения-и-разбор-отключения-от-10122026). [[RAW_inputs/index#Основание действующей доменной модели|Источники модели]] · [[DDD_Wiki/model_health#От полевого эпизода к операции|От наблюдения к правке сети]].
 
 ## С чего начать
 

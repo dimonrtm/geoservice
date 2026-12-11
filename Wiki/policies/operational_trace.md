@@ -3,8 +3,8 @@ title: "Выбор положения устройств и охвата опе�
 type: policy
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [DDD_Wiki/aggregates/device_position_history, Wiki/commands/issue_outage_work_order, Wiki/value_objects/calculated_outage_extent]
@@ -23,3 +23,9 @@ related: [DDD_Wiki/aggregates/device_position_history, Wiki/commands/issue_outag
 Получив полевое подтверждение, диспетчер уточняет расчётный охват. Для следующей трассировки подтверждённое переключение можно учесть до публикации постоянной правки. Данные о возврате услуги позволяют закрыть только подтверждённую часть уже выданного задания. [[Wiki/commands/record_service_restoration|Учёт восстановления]].
 
 Решения условной организации через `expert_repson`. [NET-13](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-13) · [NET-12](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-12) · [NET-10](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-10) · [NET-03](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-03) · [Офисная, полевая и оперативная работа с сетью](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows).
+
+## От пути сети к конкретному потребителю
+
+Диспетчер соотносит дом с ветвью по подтверждённому вводу и режиму на момент расчёта. Полигон служит для поиска расхождений. Если ввод питается от соседней действующей ветви, пересечение полигона не включает дом в определённый охват. Через резервный путь вода может достигать ввода при недостаточной подаче внутри дома. Для подтверждения указывают место, период, наблюдаемый признак и предел его распространения. [NET-14](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-14) · [NET-24](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-24).
+
+При [разборе прошлого отключения](../../DDD_Wiki/use_cases/reconstruct_outage_extent.md) прежний расчёт воспроизводят отдельно от реконструкции, учитывающей поздние сведения о фактическом графе. [NET-26](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-26).

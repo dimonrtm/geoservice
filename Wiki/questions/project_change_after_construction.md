@@ -3,8 +3,8 @@ title: "NET-11. Применимость изменения проекта к у
 type: question
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [Wiki/specifications/project_revision_applicable, DDD_Wiki/aggregates/network_edit_version, DDD_Wiki/use_cases/as_built_workflow]
@@ -23,3 +23,7 @@ related: [Wiki/specifications/project_revision_applicable, DDD_Wiki/aggregates/n
 Нужен случай, в котором распоряжение вышло после строительства, первоначально не указывало судьбу выполненной части, а затем уполномоченная сторона установила применимость к определённому объёму. Существенны полномочие этой стороны, содержание решения, граница и время его действия. По такому основанию редактор сможет либо проверить исполнение по позднему требованию, либо применить прежнее и сохранить позднее изменение для оставшихся работ. До установления основания выбор между этими действиями остаётся открытым.
 
 Стандарты Las Vegas и Santa Ynez из исследования описывают историю и приоритет утверждённых изменений. Эпизода разрешения именно такого ретроспективного спора они не устанавливают. [Частичный ответ и свидетельства](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-11).
+
+## Свидетельство об отложенном решении
+
+В деле Hamilton County уполномоченный совет отложил запрос об отступлении для построенного перехода. В апреле 2026 года по этому делу всё ещё запрашивали исполнительную глубину. Это позволяет различить поданный запрос и принятый результат. Для NET-11 остаётся нужен положительный или отрицательный акт о действии первоначально неясной поздней редакции на конкретный уже построенный участок, с установленными полномочием и временем действия. [NET-11](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-11).

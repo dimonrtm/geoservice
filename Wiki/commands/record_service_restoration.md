@@ -3,8 +3,8 @@ title: "Учесть восстановление услуги по части �
 type: command
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [DDD_Wiki/aggregates/network_work_order, Wiki/specifications/service_return_evidenced, Wiki/domain_events/service_restoration_confirmed]
@@ -29,3 +29,5 @@ related: [DDD_Wiki/aggregates/network_work_order, Wiki/specifications/service_re
 Подтверждённая часть учитывается при обновлении сети и статуса работ. Оставшаяся часть остаётся открытой. При сообщении лишь о завершении ремонта диспетчер ожидает подтверждения услуги.
 
 Основание — решения условной организации в исследовании полевых сведений. [NET-03](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-03) · [NET-12](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-12) · [Исходный процесс](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows).
+
+Если позднее бригада опровергла привязку своей проверки к месту, диспетчер [исправляет принятое подтверждение](correct_restoration_confirmation.md).

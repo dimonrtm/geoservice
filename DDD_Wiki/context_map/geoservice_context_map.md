@@ -3,8 +3,8 @@ title: "Как связаны сеть, полевые работы и обме�
 type: context-map
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis]
 confidence: inferred
 related: [DDD_Wiki/bounded_contexts/utility_network, DDD_Wiki/bounded_contexts/field_work, DDD_Wiki/bounded_contexts/integration_exchange]
@@ -38,3 +38,7 @@ related: [DDD_Wiki/bounded_contexts/utility_network, DDD_Wiki/bounded_contexts/f
 Полевая бригада возвращает сведения после работы без связи. Офис принимает материал, привязывает замер к объекту и оценивает предлагаемую правку в [рабочей версии](../aggregates/network_edit_version.md). Для оперативного задания действует другой порядок. Диспетчер может обновить расчёт по [подтверждённому положению](../aggregates/device_position_history.md) ещё до публикации постоянной правки. Вернувшийся результат по услуге учитывает в [наряде](../aggregates/network_work_order.md). Для внешних систем исходный документ связывает задание обмена с проектом. Выбор протокола и границ транзакций остаётся открытым. [Полевой и оперативный обмен](../integration_patterns/field_office_evidence_exchange.md).
 
 [UtilityGisEditor.md · Базовые и продвинутые workflows](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows)
+
+## Получатели уточнений с выезда
+
+Офису передают находку с исходным нарядом и фактическим местом. За дополнительный объём и перенос неосмотренной позиции отвечает распорядитель работ. Проектная сторона передаёт решение о допустимости конкретной замены, редактор сопоставляет его с каждой фактической трубой. После отключения специалист разбора получает исходные сведения смены и поздние подтверждения, а руководитель разбора — два сопоставимых охвата. [Полевой пакет](../use_cases/field_office_sync.md#границы-наряда-и-остаток-осмотра) · [Исполнительный состав](../use_cases/as_built_workflow.md#две-трубы-по-одной-проектной-позиции) · [Разбор события](../use_cases/reconstruct_outage_extent.md).

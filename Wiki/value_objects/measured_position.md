@@ -3,8 +3,8 @@ title: "Измеренное положение актива"
 type: value-object
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [Wiki/commands/resolve_asset_coordinates, Wiki/specifications/observation_identifies_asset, Wiki/entities/field_observation]
@@ -25,3 +25,5 @@ related: [Wiki/commands/resolve_asset_coordinates, Wiki/specifications/observati
 При повторной съёмке фиксируют новое измерение. Выбор одного значения в рабочей версии сохраняет причину выбора и исходные основания. При неустановленном активе замер сохраняется с наблюдением.
 
 Решения условной организации через `expert_repson`. [NET-01](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-01) · [NET-07](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-07) · [Офисная, полевая и оперативная работа с сетью](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows).
+
+Для колодца дополнительно различается, что обозначает положение — центр сооружения, измеренный вход трубы или точку, выведенную из геометрии другого объекта. Совпадение координат не делает эти основания взаимозаменяемыми. При уточнении центра пересчёту подлежит только производное положение с известным правилом привязки. [NET-19](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-19).

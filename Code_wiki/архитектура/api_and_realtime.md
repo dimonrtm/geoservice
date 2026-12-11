@@ -3,9 +3,9 @@ title: API And Realtime Contracts
 type: api-endpoint
 status: active
 created: 2026-05-30
-updated: 2026-11-04
+updated: 2026-12-10
 source: repository-change:2026-11-04
-tags: [api, websocket, realtime, auth]
+tags: [api, websocket, realtime, auth, stale]
 ---
 
 # API And Realtime Contracts

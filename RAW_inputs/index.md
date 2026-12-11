@@ -3,7 +3,7 @@ title: RAW_inputs
 type: index
 status: active
 created: 2026-05-30
-updated: 2026-11-27
+updated: 2026-12-10
 source: null
 tags: [raw-inputs, source-of-truth]
 ---
@@ -29,6 +29,8 @@ tags: [raw-inputs, source-of-truth]
 
 | Дата | Файл | Источник | Обработан |
 |---|---|---|---|
+| 2026-12-10 | [Ответы о полевых сведениях](documents/2026-12-10-field-information-answers.md) | Десять вопросов о свидетельствах, девять решений условной организации, повторная проверка NET-11. | Обработан совместно с анализом. [Изменения в модели](../DDD_Wiki/model_health.md#полевые-сведения-и-разбор-отключения-от-10122026). |
+| 2026-12-10 | [Анализ изменений модели](documents/2026-12-10-field-information-model-analysis.md) | Отбор 18 вопросов, сопоставление эпизодов с узлами модели, проверка самостоятельности результата. | Обработан совместно с ответами. Принят [разбор прошлого отключения](../DDD_Wiki/use_cases/reconstruct_outage_extent.md). [Решения по остальным кандидатам](../DDD_Wiki/use_cases/candidates/_info.md#исследование-полевых-сведений-от-10122026). |
 | 2026-11-27 | [Ответы о полевых сведениях](documents/2026-11-27-field-information-answers.md) | 12 развилок и внешние свидетельства. [Принятое правило](../Wiki/policies/field_information.md), [инварианты](../DDD_Wiki/invariants/field_evidence_scope.md) и [переходы состояний](../DDD_Wiki/state_machines/_info.md). | Обработан совместно с анализом. [Покрытие обеих wiki](../DDD_Wiki/model_health.md#полнота-разбора-полевых-сведений). |
 | 2026-11-27 | [Анализ изменений модели](documents/2026-11-27-field-information-model-analysis.md) | Отбор 16 вопросов и прирост по 12 исследованным. [Решения о пяти агрегатах](../DDD_Wiki/aggregates/_info.md) и [операции по каждому эпизоду](../DDD_Wiki/model_health.md#от-полевого-эпизода-к-операции). | Обработан совместно с ответами. [Для четырёх задач приняты варианты](../DDD_Wiki/use_cases/candidates/_info.md#исследование-полевых-сведений-от-27112026). NET-11 решён частично. |
 | 2026-10-11 | `RAW_inputs/research_results/2026-10-11-utility-gis-editor-save-recovery-research.md` | Интернет-исследование на основе `UtilityGisEditorRole.md`: 15 синтезированных ответов заказчика, 9 первичных источников; предложения требуют принятия, не являются реальным интервью | Обработан ранее |

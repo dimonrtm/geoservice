@@ -3,8 +3,8 @@ title: "Пределы изменения сети по полевому сви�
 type: invariant
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [Wiki/policies/field_information, DDD_Wiki/aggregates/_info, DDD_Wiki/state_machines/field_observation_binding]
@@ -29,3 +29,7 @@ related: [Wiki/policies/field_information, DDD_Wiki/aggregates/_info, DDD_Wiki/s
 - [История положений устройства](../aggregates/device_position_history.md) позволяет выбрать подтверждённое положение на время расчёта. [Наряд](../aggregates/network_work_order.md) учитывает определённый и возможный охват задания, принимает возврат услуги в пределах свидетельства и сохраняет остаток. Согласованность статусов работ и сети проверяется по одному участку и времени. Способ хранения или общей транзакции источники не определяют.
 
 Основание — решения условной организации в исследовании полевых сведений. [NET-01](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-01) · [NET-03](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-03) · [NET-04](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-04) · [NET-05](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-05) · [NET-07](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-07) · [NET-08](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-08) · [NET-09](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-09) · [NET-10](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-10) · [NET-11](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-11) · [NET-12](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-12) · [NET-13](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-13) · [NET-16](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-16) · [Исходный процесс](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows).
+
+## Проверки при изменении основания
+
+Одно свидетельство распространяется на указанные объект, физическую часть и период. При замене материала старый осмотр не переносит состояние на вставку. Замер центра не перемещает независимо снятые входы труб. Для здания наблюдение на вводе и на этаже может дать разные результаты. Опровержение одного подтверждения прекращает только тот зачёт, для которого не осталось другого основания. [NET-17](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-17) · [NET-19](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-19) · [NET-24](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-24) · [NET-25](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-25).

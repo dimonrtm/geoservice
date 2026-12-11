@@ -3,8 +3,8 @@ title: "Команды"
 type: index
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis]
 confidence: n/a
 related: [DDD_Wiki/use_cases/_info]
@@ -42,5 +42,6 @@ related: [DDD_Wiki/use_cases/_info]
 - [[Wiki/commands/account_device_position|Учесть подтверждённое положение устройства]]
 - [[Wiki/commands/issue_outage_work_order|Сформировать оперативное задание по трассировке]]
 - [[Wiki/commands/record_service_restoration|Учесть восстановление услуги по части задания]]
+- [[Wiki/commands/correct_restoration_confirmation|Исправить ошибочное подтверждение восстановления]]
 
 [Исходная модель](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows) · [Решения условной организации по полевым сведениям](../../RAW_inputs/documents/2026-11-27-field-information-answers.md).

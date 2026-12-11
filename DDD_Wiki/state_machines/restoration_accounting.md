@@ -3,8 +3,8 @@ title: "Учёт фактического восстановления по за
 type: state-machine
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [Wiki/commands/record_service_restoration, Wiki/domain_events/service_restoration_confirmed, Wiki/entities/work_order]
@@ -22,6 +22,14 @@ related: [Wiki/commands/record_service_restoration, Wiki/domain_events/service_r
 
 **Условная проверка.** В наряде открыты две ветви. Бригада закончила ремонт и указала время и признак возврата услуги на первой. Диспетчер сопоставил это свидетельство с первой ветвью. Она учтена как восстановленная, вторая остаётся в работе. Вторичное сообщение о той же первой ветви не меняет остаток. Когда подтверждён возврат услуги и на второй, диспетчер может закрыть оставшийся объём. [Граница наряда](../aggregates/network_work_order.md) · [Учесть восстановление](../../Wiki/commands/record_service_restoration.md).
 
-Названия этапов описывают смысл решений GeoService. Источник оставляет открытыми полный справочник статусов наряда и порядок отмены ранее принятого подтверждения.
+### Отзыв ошибочного подтверждения
+
+| До поправки | Проверка диспетчера | После поправки |
+| --- | --- | --- |
+| Позиция зачтена, наряд закрыт | Бригада опровергла адрес свидетельства. Других подтверждений этой ветви нет. | Позиция возвращена в остаток, наряд снова открыт. В истории видны оба решения. |
+| Позиция зачтена по двум независимым основаниям | Отозвано лишь одно из них. | Действующее подтверждение сохраняет зачёт в доказанном объёме. |
+| Поправка уже учтена | Повторно поступило то же опровержение. | Остаток сохраняется. Соседнюю ветвь проверяют по её собственному заданию. |
+
+Полный справочник статусов наряда остаётся открытым. [Операция диспетчера](../../Wiki/commands/correct_restoration_confirmation.md) · [NET-25](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-25).
 
 Основание — решения условной организации в исследовании полевых сведений. [NET-03](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-03) · [NET-12](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-12) · [NET-13](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-13) · [Исходный процесс](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows).

@@ -3,8 +3,8 @@ title: "Определить охват отключения и учесть в�
 type: use-case
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis]
 confidence: inferred
 related: [Wiki/entities/network_association, Wiki/entities/work_order]
@@ -31,3 +31,11 @@ related: [Wiki/entities/network_association, Wiki/entities/work_order]
 3. После ремонта диспетчер сопоставляет участок, время и подтверждение фактического возврата услуги с охватом задания. Приём подтверждения от бригады или независимого показания распространяется на установленные точки и охваченные ими участки. При частичном результате сеть и статус работы обновляются для этой части. Остаток сохраняется открытым. [NET-03](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-03).
 
 Эти варианты приняты условной организацией. [[Wiki/policies/field_information|Правило использования полевых сведений]].
+
+## Ввод дома и поправка к восстановлению
+
+Для списка домов диспетчер проверяет путь от ветви к каждому подтверждённому вводу. Дом соседней ветви может оказаться внутри картографической зоны отключения. При спорной привязке он входит в список для проверки. При резервной подаче отдельно показывают доступность ввода и подтверждённое ограничение услуги на конкретных этажах. [NET-14](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-14) · [NET-24](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-24).
+
+Если бригада исправила ошибочное подтверждение, диспетчер проверяет, какой зачёт опирался на него. При отсутствии других оснований соответствующая позиция снова открыта. Соседняя ветвь проходит собственную проверку. Если запись о возврате услуги была верна, а затем подача прервалась вновь, учитывают новый эпизод. [NET-25](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-25).
+
+После события поздние сведения могут потребовать [ретроспективного разбора охвата](reconstruct_outage_extent.md). Его результат хранит отличие от задания, которое было выдано по сведениям того дня.

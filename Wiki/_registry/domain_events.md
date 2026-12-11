@@ -3,8 +3,8 @@ title: "Доменные события"
 type: index
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis]
 confidence: n/a
 related: [DDD_Wiki/use_cases/_info]
@@ -31,5 +31,6 @@ related: [DDD_Wiki/use_cases/_info]
 - [[Wiki/domain_events/device_position_confirmed|Положение устройства подтверждено]]
 - [[Wiki/domain_events/outage_work_order_issued|Бригаде выдано оперативное задание]]
 - [[Wiki/domain_events/service_restoration_confirmed|Восстановление услуги подтверждено]]
+- [[Wiki/domain_events/restoration_confirmation_corrected|Исправлено подтверждение восстановления услуги]]
 
 [Исходная модель](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows) · [Решения условной организации по полевым сведениям](../../RAW_inputs/documents/2026-11-27-field-information-answers.md).

@@ -3,9 +3,9 @@ title: Local Development
 type: runbook
 status: active
 created: 2026-05-30
-updated: 2026-07-07
+updated: 2026-12-10
 source: repository-change:2026-07-07
-tags: [dev-setup, docker, backend, frontend]
+tags: [dev-setup, docker, backend, frontend, stale]
 ---
 
 # Local Development

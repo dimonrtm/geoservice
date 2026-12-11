@@ -3,8 +3,8 @@ title: "Как редактор принимает полевые сведени
 type: policy
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, field-work, utility-gis]
 confidence: inferred
 related: [Wiki/policies/publication, Wiki/concepts/network_data, DDD_Wiki/use_cases/field_office_sync, DDD_Wiki/use_cases/as_built_workflow, DDD_Wiki/use_cases/outage_workflow, DDD_Wiki/use_cases/utility_editor_workflow]
@@ -29,3 +29,9 @@ related: [Wiki/policies/publication, Wiki/concepts/network_data, DDD_Wiki/use_ca
 [Происхождение решений и внешние свидетельства](../../RAW_inputs/documents/2026-11-27-field-information-answers.md) · [Сопоставление с начальной моделью](../../RAW_inputs/documents/2026-11-27-field-information-model-analysis.md).
 
 Для разбора отдельного случая редактор проверяет [[Wiki/specifications/observation_identifies_asset|привязку наблюдения]], [[Wiki/value_objects/evidence_extent|охват свидетельства]] и [[Wiki/specifications/operational_restriction_evidenced|основание ограничения]]. В оперативном задании диспетчер применяет [[Wiki/policies/operational_trace|правило выбора положения устройств и расчётного охвата]].
+
+## Границы применения полевого материала
+
+Замер центра сооружения относится к его центру. Отдельно измеренные концы труб редактор оставляет на установленных местах и проверяет связность. Исторический осмотр относится к физическому материалу на момент обследования. После частичной замены новая вставка требует своего основания состояния. [Офисная проверка](../../DDD_Wiki/use_cases/utility_editor_workflow.md#замена-части-трубы-и-съёмка-колодца) · [NET-17](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-17) · [NET-19](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-19).
+
+Материал вне порученного района принимают со ссылкой на выезд. При нехватке сведений инициируют отдельное задание. При сдаче осмотра проверяют каждую позицию, указывают причину отсутствия результата и сохраняют ответственного за остаток. [Приёмка полевого пакета](../../DDD_Wiki/use_cases/field_office_sync.md#границы-наряда-и-остаток-осмотра) · [NET-22](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-22) · [NET-23](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-23).

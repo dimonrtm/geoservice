@@ -3,8 +3,8 @@ title: "Осмотр актива и обследованный участок"
 type: entity
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [Wiki/entities/network_feature, Wiki/entities/field_observation, Wiki/entities/asset_attachment, Wiki/specifications/operational_restriction_evidenced]
@@ -19,3 +19,5 @@ related: [Wiki/entities/network_feature, Wiki/entities/field_observation, Wiki/e
 **Использование результата.** Если бригада затрудняется опознать актив, офис сначала получает [[Wiki/entities/field_observation|наблюдение по наряду]] с возможными привязками. Когда объект установлен, к записи о дефекте могут прилагаться [[Wiki/entities/asset_attachment|фотография или схема]]. Редактор меняет доступность участка в действующей сети при подтверждённом ограничении, отказе или выводе с указанием источника, места и времени. До этого эксплуатация может использовать результаты осмотра, чтобы назначить проверку или решить вопрос о ремонте. [NET-07](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-07) · [NET-08](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-08) · [Условия учёта ограничения](../specifications/operational_restriction_evidenced.md).
 
 По решению условной организации за сохранение принадлежности и охвата учтённого осмотра отвечает [[DDD_Wiki/aggregates/network_asset|физический актив сети]]. Исходные полевые материалы доступны по ссылке. [[Wiki/specifications/inspection_located_on_segment|Условие привязки прежнего осмотра к отдельному отрезку]].
+
+При физической замене части трубы редактор проверяет границы замены относительно обследованного интервала. Вставка и демонтированный материал получают различимые записи. Дефект на сохранившемся участке остаётся локализованным, если на него указывает исходный осмотр. Нелокализованный результат остаётся в истории обследованной трубы. [NET-17](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-17).

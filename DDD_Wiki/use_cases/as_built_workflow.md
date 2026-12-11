@@ -3,8 +3,8 @@ title: "Учесть фактически построенную сеть"
 type: use-case
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/UtilityGisEditor.md; RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-11-27-field-information-model-analysis.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis]
 confidence: inferred
 related: [Wiki/concepts/authoritative_utility_workflow, DDD_Wiki/bounded_contexts/field_work]
@@ -35,3 +35,9 @@ related: [Wiki/concepts/authoritative_utility_workflow, DDD_Wiki/bounded_context
 Для каждого построенного участка редактор связывает съёмку с выданной редакцией и применимыми утверждёнными изменениями. Если новое распоряжение явно охватывает ранее построенную часть, сверяет её по этому распоряжению. Когда охват распоряжения не установлен, сохраняет измеренный факт и оставляет заключение о соответствии открытым. Основание для ретроспективного согласования остаётся в очереди. [NET-11](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-11).
 
 Эти варианты приняты условной организацией. [[Wiki/policies/field_information|Правило использования полевых сведений]].
+
+## Две трубы по одной проектной позиции
+
+Если по одной позиции пришла съёмка двух параллельных труб, редактор заводит две фактические записи. Проверяет границы, концы и основания каждой, связывает обе с позицией и отмечает расхождение состава. Владелец получает два различимых объекта и статус сверки. Зачёт позиции требует решения проектной стороны, явно допускающего такой состав. Свидетельство ввода одной трубы не вводит вторую. [NET-28](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-28).
+
+При отложенном рассмотрении отступления редактор сохраняет запрос и решение об отложении рядом с фактической съёмкой. Такая запись ещё не устанавливает применимость поздней редакции к выполненным работам. [NET-11](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-11).

@@ -3,8 +3,8 @@ title: "Расчётный охват отключения"
 type: value-object
 status: active
 created: 2026-11-27
-updated: 2026-11-27
-source: "RAW_inputs/documents/2026-11-27-field-information-answers.md"
+updated: 2026-12-10
+source: "RAW_inputs/documents/2026-11-27-field-information-answers.md; RAW_inputs/documents/2026-12-10-field-information-answers.md"
 tags: [domain-knowledge, utility-gis, field-evidence]
 confidence: inferred
 related: [DDD_Wiki/use_cases/outage_workflow, Wiki/entities/work_order]
@@ -29,3 +29,5 @@ related: [DDD_Wiki/use_cases/outage_workflow, Wiki/entities/work_order]
 Диспетчер указывает в задании определённый и возможный охват. Для установления фактического перерыва или возврата услуги требуется отдельное свидетельство.
 
 Основание — решения условной организации в исследовании полевых сведений. [NET-12](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-12) · [NET-03](../../RAW_inputs/documents/2026-11-27-field-information-answers.md#net-03) · [Исходный процесс](../../RAW_inputs/documents/UtilityGisEditor.md#базовые-и-продвинутые-workflows).
+
+В расчёте по домам важно сохранять основание отнесения ввода к ветви. Для разбора прошлого события к моменту расчёта добавляется основание выбора исторического графа. Охваты, рассчитанные на один момент по разным сведениям, могут различаться и должны быть различимы для получателя. [NET-14](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-14) · [NET-26](../../RAW_inputs/documents/2026-12-10-field-information-answers.md#net-26).
